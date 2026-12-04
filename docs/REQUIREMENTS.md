@@ -26,7 +26,7 @@ All requirements below are accepted targets, not verified claims.
 | NET-018 | DNS exfiltration filtering not required |
 | PLAT-001 | Debian 13, Ubuntu 24.04 and WSL2 amd64 |
 | PLAT-002 | Existing Docker workloads unaffected |
-| OPS-001 | Existing or automatic Docker and Sysbox installation |
+| OPS-001 | Existing or automatic Docker and selected runtime installation (Sysbox/gVisor candidates) |
 | OPS-002 | CLI system-wide or from checkout; Docker group trusted |
 | OPS-003 | Idempotent install and uninstall; preserve unrelated resources |
 | OPS-004 | Temporary and persistent sandboxes; configurable storage |
