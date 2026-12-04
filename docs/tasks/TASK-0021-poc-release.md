@@ -4,7 +4,7 @@ title: poc release
 status: backlog
 priority: high
 milestone: "0.1.0"
-depends_on: [TASK-0013, TASK-0014, TASK-0017, TASK-0018, TASK-0019, TASK-0020, TASK-0023, TASK-0027]
+depends_on: [TASK-0025, TASK-0013, TASK-0014, TASK-0017, TASK-0018, TASK-0019, TASK-0020, TASK-0023, TASK-0027]
 requirements: []
 ---
 
