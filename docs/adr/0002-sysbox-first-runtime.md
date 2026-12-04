@@ -1,6 +1,6 @@
 # ADR-0002: sysbox first runtime
 
-- Status: Accepted
+- Status: Superseded by ADR-0008
 - Date: 2026-12-04
 
 ## Context
