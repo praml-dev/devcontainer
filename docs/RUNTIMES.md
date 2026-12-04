@@ -1,0 +1,3 @@
+# Runtimes
+
+Sysbox first; validate on Debian 13 and Ubuntu 24.04, and investigate WSL2 early. WSL2 is mandatory, WSL1 excluded. Proposed WSL default: Ubuntu 24.04 with native Docker Engine and systemd; Docker Desktop and remote engines out of initial scope. Verify kernel features, cgroups, user namespaces, mount support and nested privileged containers. No Windows mounts, interop or management sockets in sandbox. If Sysbox fails, evaluate Incus, rootless Docker/Podman, Kata or VM-backed alternatives against identical requirements. No fallback that weakens isolation. Sysbox compatibility is unverified.

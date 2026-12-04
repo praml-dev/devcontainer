@@ -1,0 +1,3 @@
+# Git SSH gateway
+
+Deferred. Separate OpenSSH gateways for GitHub and internal Bitbucket, split DNS overrides, distinct ports, fake client keys and real keys only in gateways. Gateway resolves actual upstream independently. Pin host keys on both hops. ForceCommand, DisableForwarding, no TTY, user RC, user environment or password auth. Strictly validate SSH_ORIGINAL_COMMAND without eval; allow upload-pack and receive-pack only. All repositories accessible to configured key allowed. No host Git operations. Later ref filtering requires Git protocol parsing, not just SSH command validation; upstream branch protections remain. Exact branch allowlist TBD; reject entire multi-ref push if forbidden ref present.
