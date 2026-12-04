@@ -1,6 +1,16 @@
 # Testing
 
-All runtime tests are pending. Use dedicated disposable Linux VMs for Debian 13 and Ubuntu 24.04, and a dedicated disposable WSL2 distribution on a test Windows system. Use purpose-built trusted fixtures and sentinel data until the applicable isolation checks pass; do not use untrusted project code or production hosts.
+All live runtime tests are pending. Use dedicated disposable Linux VMs for Debian 13 and Ubuntu 24.04, and a dedicated disposable WSL2 distribution on a test Windows system. Use purpose-built trusted fixtures and sentinel data until the applicable isolation checks pass; do not use untrusted project code or production hosts.
+
+## Runtime adapter unit tests
+
+Run `bash tests/runtime_test.sh` (Bash and standard Linux utilities). The suite restricts `PATH` to the [Docker fixture](../tests/fixtures/docker) or an empty scratch location. It verifies both candidates with a trusted Bash capability stub and checks read-only Docker calls, exact matching, failure diagnostics, missing capabilities and no fallback. It never uses an engine, runtime, network, or workload. For dependency-free syntax checks:
+
+```bash
+for script in lib/runtimes/runtime.sh tests/runtime_test.sh tests/fixtures/docker; do
+    bash -n "$script" || exit
+done
+```
 
 ## Required PoC matrix (amd64)
 

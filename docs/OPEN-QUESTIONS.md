@@ -4,7 +4,7 @@ These are unresolved; none authorizes a weaker default, a supported-platform cla
 
 ## OQ-01 Platform and runtime support
 
-Which Sysbox, gVisor, Docker and kernel versions work on each mandatory amd64 target? Which Windows/WSL versions, guest and networking modes will be supported? Compare both candidates and select a default only after verification. If neither candidate qualifies on a target, which approved alternative can pass the same gates without a silent fallback? [TASK-0003](tasks/TASK-0003-sysbox-installation.md), [TASK-0022](tasks/TASK-0022-wsl-feasibility.md), [TASK-0025](tasks/TASK-0025-alternative-runtime.md).
+Which Sysbox, gVisor, Docker and kernel versions work on each mandatory amd64 target? Which Windows/WSL versions, guest and networking modes will be supported? How will a production capability probe obtain and invalidate evidence for the actual daemon, registered runtime implementation and target configuration as they change? Compare both candidates and select a default only after verification. If neither candidate qualifies on a target, which approved alternative can pass the same gates without a silent fallback? [TASK-0003](tasks/TASK-0003-sysbox-installation.md), [TASK-0022](tasks/TASK-0022-wsl-feasibility.md), [TASK-0025](tasks/TASK-0025-alternative-runtime.md).
 
 ## OQ-02 Firewall ordering and recovery
 
