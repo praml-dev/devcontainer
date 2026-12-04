@@ -12,7 +12,7 @@ requirements: []
 
 ## Objective
 
-Define runtime adapter and fail-closed capability checks.
+Define common Sysbox and gVisor runtime adapter and fail-closed capability checks.
 
 ## Scope
 
