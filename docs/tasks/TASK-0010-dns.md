@@ -5,18 +5,18 @@ status: backlog
 priority: high
 milestone: "0.1.0"
 depends_on: [TASK-0009]
-requirements: []
+requirements: [SEC-006, SEC-013, NET-002, NET-012, NET-018]
 ---
 
 # dns
 
 ## Objective
 
-Deploy controlled dnsmasq and verify DNS-only access.
+Provide only the controlled DNS path.
 
 ## Scope
 
-See linked project architecture, requirements and roadmap.
+Host-side dnsmasq and operator-owned upstream configuration.
 
 ## Out of scope
 
@@ -24,8 +24,8 @@ Unrelated changes and weakening security controls.
 
 ## Acceptance criteria
 
-- [ ] Deploy controlled dnsmasq and verify DNS-only access.
-- [ ] Record verification evidence and limitations.
+- [ ] Show sandbox queries succeed through dnsmasq over UDP and TCP and fail directly to other resolvers, including IPv6 where enabled.
+- [ ] Verify resolver outage does not open a direct path and project inputs cannot alter upstream policy. DNS tunneling prevention is not required.
 
 ## Implementation notes
 

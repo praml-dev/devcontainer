@@ -5,18 +5,18 @@ status: backlog
 priority: normal
 milestone: "later"
 depends_on: [TASK-0021]
-requirements: []
+requirements: [PLAT-001, RUN-003, SEC-013, VER-001]
 ---
 
 # arm64
 
 ## Objective
 
-Evaluate ARM64 support.
+Evaluate ARM64 separately from the required amd64 release.
 
 ## Scope
 
-See linked project architecture, requirements and roadmap.
+Deferred additional architecture; no change to the mandatory amd64 targets.
 
 ## Out of scope
 
@@ -24,8 +24,8 @@ Unrelated changes and weakening security controls.
 
 ## Acceptance criteria
 
-- [ ] Evaluate ARM64 support.
-- [ ] Record verification evidence and limitations.
+- [ ] Record runtime and engine feasibility and propose an ARM64 support and evidence matrix.
+- [ ] Do not advertise ARM64 without equivalent isolation evidence, or use ARM64 results as substitutes for required amd64 results.
 
 ## Implementation notes
 

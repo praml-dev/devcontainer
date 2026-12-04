@@ -1,21 +1,29 @@
 # Testing
 
-Dedicated disposable Linux VMs and WSL2 test distribution. Record versions, commands, expected/actual results and evidence per platform. All tests pending.
+All runtime tests are pending. Use dedicated disposable Linux VMs for Debian 13 and Ubuntu 24.04, and a dedicated disposable WSL2 distribution on a test Windows system. Use purpose-built trusted fixtures and sentinel data until the applicable isolation checks pass; do not use untrusted project code or production hosts.
 
-| Test | Debian 13 | Ubuntu 24.04 | WSL2 |
-|---|---|---|---|
-| Install/uninstall and existing Docker coexistence | required | required | required |
-| systemd, sudo, nested Docker | required | required | required |
-| Allowed DNS and HTTP(S) | required | required | required |
-| Denied domains/direct IP/host/LAN/peer | required | required | required |
-| IPv6, nested privileged and host-network workloads | required | required | required |
-| Host socket, filesystem, process isolation | required | required | required |
-| Resource limits including nested workloads | required | required | required |
-| Fail closed on missing rules, restart/reload | required | required | required |
-| Windows filesystem and interop isolation | n/a | n/a | required |
+## Required PoC matrix (amd64)
 
-Test proxy bypass with unset proxy variables and direct connections; test sandbox root changing inner firewall. Verify explicit localhost forwarding and cleanup. ShellCheck, shfmt, Bats and GitHub Actions proposed; CI alone does not establish runtime isolation.
+| Check and expected result | Requirements | Debian 13 | Ubuntu 24.04 | WSL2 |
+|---|---|---|---|---|
+| Clean and pre-existing Docker installs; install/uninstall twice; preserve default runtime, existing workloads/networks and unrelated resources, including through failure/rollback | OPS-001, OPS-002, OPS-003, PLAT-002 | Required | Required | Required |
+| System and checkout CLI; doctor identifies missing controls; create/start/stop/shell/list/remove/test, configurable workspace and inner storage, timed cleanup and prune preserve persistent and unrelated data | OPS-002, OPS-004, OPS-006, SEC-011, SEC-012, SEC-013 | Required | Required | Required |
+| Trusted Debian 13 image boots systemd; normal user can sudo inside; nested daemon works without host Docker | RUN-001, RUN-002, RUN-003, SEC-001, SEC-002 | Required | Required | Required |
+| Ordinary and privileged nested workloads cannot reach host sockets, namespaces, unauthorized mounts, credential sentinels or management endpoints; no untrusted hook executes on host | SEC-001, SEC-002, SEC-003, SEC-004, SEC-005, SEC-009, SEC-010, SEC-011, SEC-012 | Required | Required | Required |
+| CPU, RAM and PID ceilings enforced with nested descendants; project settings and sandbox root cannot raise limits | SEC-008, SEC-012 | Required | Required | Required |
+| Controlled DNS over UDP/TCP and allowlisted HTTP and HTTPS succeed; no TLS interception or proxy authentication; DNS exfiltration filtering is not required | NET-002, NET-003, NET-016, NET-017, NET-018 | Required | Required | Required |
+| Deny public direct traffic, other DNS, nonallowlisted names, IP literals and protected proxy destinations (including changed DNS answers); block host, LAN, peers and management endpoints | SEC-006, SEC-007, SEC-010, NET-001, NET-002, NET-003 | Required | Required | Required |
+| Same denial from sandbox root and nested workloads including privileged and inner host-network modes; include IPv6 (filtered or proven disabled), unset proxy variables and changed inner firewall | SEC-006, SEC-007, NET-012 | Required | Required | Required |
+| Missing/unsupported controls prevent launch; no exposure during firewall/engine/policy-service start, restart, reload or failure | SEC-013, PLAT-002 | Required | Required | Required |
+| Forwarding stays disabled until disposition is approved; if in release, explicit loopback access works and LAN/peer or wildcard bindings are denied | OPS-005, NET-001 | Required | Required | Required |
+| No Windows filesystem/interop, Windows-side management or protected resources from other WSL distributions; assess actual Windows-side reachability in the chosen networking mode | PLAT-001, SEC-003, SEC-004, SEC-005, SEC-010, NET-001 | N/A | N/A | Required |
 
-## Comparative runtime tests
+## Comparative runtime checks
 
-Run the same matrix for both Sysbox and gVisor on each target. Record unsupported cases explicitly, including runtime-specific flags and security implications. Add Docker Compose, representative Java/Testcontainers smoke tests, persistent inner Docker storage, port mapping and comparative filesystem/build performance. Only trusted test workloads before isolation verification. A candidate may be rejected with evidence; every supported platform must have a runtime passing all mandatory controls before release.
+Under [ADR-0008](adr/0008-comparative-runtime-poc.md), run the same matrix for Sysbox and gVisor on each target where the candidate can run; record a failing prerequisite and evidence wherever it blocks a case. Run trusted Compose and representative Java/Testcontainers smoke fixtures, and compare persistent inner Docker storage, port mapping, filesystem/build performance, required flags and security implications. These are comparison checks, not authorization for Layer 2 or inbound forwarding. Keep forwarding disabled pending [OQ-05](OPEN-QUESTIONS.md#oq-05-port-forwarding-scope); an in-sandbox port mapping fixture does not test or enable host ingress.
+
+## Evidence and gate
+
+For each run, record the guest/host release and architecture, kernel, engine and runtime versions, firewall backend, network mode, fixture revision, commands, expected/actual results and evidence. For WSL2 also record Windows and WSL versions, guest distribution and enabled integrations. Exercise allowed paths as well as denied paths to distinguish policy enforcement from a broken fixture. Record failures and gaps; a skipped mandatory test is not a pass.
+
+[Cross-platform tests](tasks/TASK-0027-cross-platform-tests.md) provide integrated evidence for the [release review](tasks/TASK-0021-poc-release.md), which also verifies the trusted-fixture and release-cache rules (SEC-014–015) and tracks every accepted requirement. A candidate may be rejected with evidence; at least one runtime must pass every mandatory check on each target before release. Passing native Ubuntu is not a WSL2 result; feasibility alone does not pass the matrix. Proposed ShellCheck, shfmt, Bats and GitHub Actions checks do not establish runtime isolation.

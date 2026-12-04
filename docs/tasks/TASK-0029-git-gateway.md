@@ -5,18 +5,18 @@ status: backlog
 priority: normal
 milestone: "later"
 depends_on: [TASK-0021]
-requirements: []
+requirements: [SEC-005, SEC-006, SEC-010, SEC-012, NET-001]
 ---
 
 # git gateway
 
 ## Objective
 
-Implement restricted SSH gateways.
+Evaluate restricted Git SSH gateways after the verified PoC.
 
 ## Scope
 
-See linked project architecture, requirements and roadmap.
+Deferred [Git gateway concept](../concepts/GIT-GATEWAY.md). Any exception to current egress policy needs approval.
 
 ## Out of scope
 
@@ -24,8 +24,8 @@ Unrelated changes and weakening security controls.
 
 ## Acceptance criteria
 
-- [ ] Implement restricted SSH gateways.
-- [ ] Record verification evidence and limitations.
+- [ ] Document the credential and repository trust model, independent upstream resolution and host-key pinning on both hops.
+- [ ] Before adoption, show real keys remain outside the sandbox, only validated Git operations are accepted, and shell, forwarding, management and unapproved network paths remain denied.
 
 ## Implementation notes
 

@@ -5,18 +5,18 @@ status: backlog
 priority: normal
 milestone: "later"
 depends_on: [TASK-0021]
-requirements: []
+requirements: [SEC-004, SEC-005, SEC-009, SEC-011, SEC-015]
 ---
 
 # shared caches
 
 ## Objective
 
-Implement optional shared untrusted Maven/Git caches.
+Evaluate optional shared caches after the verified PoC.
 
 ## Scope
 
-See linked project architecture, requirements and roadmap.
+Deferred [shared cache concept](../concepts/SHARED-CACHES.md), not a commitment to implement Maven or Git caches.
 
 ## Out of scope
 
@@ -24,8 +24,8 @@ Unrelated changes and weakening security controls.
 
 ## Acceptance criteria
 
-- [ ] Implement optional shared untrusted Maven/Git caches.
-- [ ] Record verification evidence and limitations.
+- [ ] Document sharing boundaries and operator opt-in; exclude Maven settings and credentials and keep inner Docker storage separate.
+- [ ] Before adoption, show writable caches cannot be used by trusted releases or cause trusted host Git hooks or scripts to execute.
 
 ## Implementation notes
 

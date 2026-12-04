@@ -1,6 +1,10 @@
 # Tasks
 
-Markdown tasks with YAML frontmatter are the source of truth. Status: backlog, ready, in-progress, blocked, review, done, cancelled. Keep completed files in place. Record evidence and blockers; no done without verified acceptance. GitHub issues may be communication channels, not a second task database.
+Markdown tasks with YAML frontmatter are the source of truth. Status: `backlog`, `ready`, `in-progress`, `blocked`, `review`, `done`, `cancelled`. Keep completed files in place. GitHub issues may be communication channels, not a second task database.
+
+- `depends_on` lists prerequisites needed to complete the task. Refer to existing IDs; avoid self-dependencies and cycles. Feasibility can finish with a negative finding; it does not pass a release gate. If runtime evaluation requires an alternative, add the approved implementation and evidence as explicit prerequisites of the integrated tests.
+- `requirements` lists [defined IDs](../REQUIREMENTS.md) the task implements, verifies or must preserve. Deferred tasks reference existing guardrails and link their concepts; they do not add mandatory features. `milestone` is a proposed release bucket, not proof of completion or authorization to implement deferred work.
+- Use task-specific, observable acceptance criteria. Record environment, commands or review procedure, expected/actual results, evidence, and limitations; no `done` until verified and reviewed. Keep unverified criteria unchecked.
 
 - [TASK-0001 project-documentation](TASK-0001-project-documentation.md)
 - [TASK-0002 runtime-abstraction](TASK-0002-runtime-abstraction.md)
@@ -37,3 +41,4 @@ Markdown tasks with YAML frontmatter are the source of truth. Status: backlog, r
 - [TASK-0033 llm-gateway](TASK-0033-llm-gateway.md)
 - [TASK-0034 mcp-websearch](TASK-0034-mcp-websearch.md)
 - [TASK-0035 arm64](TASK-0035-arm64.md)
+- [TASK-0036 port-forwarding-scope](TASK-0036-port-forwarding-scope.md)

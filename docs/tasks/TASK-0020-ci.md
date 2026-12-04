@@ -5,18 +5,18 @@ status: backlog
 priority: high
 milestone: "0.1.0"
 depends_on: [TASK-0001]
-requirements: []
+requirements: [DOC-001, SEC-009, SEC-014, SEC-015, VER-001]
 ---
 
 # ci
 
 ## Objective
 
-Set up ShellCheck, shfmt, Bats and CI.
+Define and adopt reviewed static/unit checks and CI boundaries.
 
 ## Scope
 
-See linked project architecture, requirements and roadmap.
+ShellCheck, shfmt, Bats and GitHub Actions are proposed, not accepted architecture.
 
 ## Out of scope
 
@@ -24,8 +24,8 @@ Unrelated changes and weakening security controls.
 
 ## Acceptance criteria
 
-- [ ] Set up ShellCheck, shfmt, Bats and CI.
-- [ ] Record verification evidence and limitations.
+- [ ] Record approved tooling and demonstrate a passing fixture and a failure visible to review.
+- [ ] Validate documentation references and task graph in the chosen check set; separate static checks from disposable isolation runs. Untrusted changes must not use a trusted host, privileged workflow or writable release cache.
 
 ## Implementation notes
 

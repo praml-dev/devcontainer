@@ -5,18 +5,18 @@ status: backlog
 priority: high
 milestone: "0.0.2"
 depends_on: [TASK-0001]
-requirements: [PLAT-001, RUN-002, RUN-003, SEC-013]
+requirements: [PLAT-001, RUN-001, RUN-002, RUN-003, SEC-013, SEC-014]
 ---
 
 # wsl feasibility
 
 ## Objective
 
-Test Sysbox and gVisor on WSL2 early; record kernel and runtime constraints.
+Compare Sysbox and gVisor feasibility on WSL2 early.
 
 ## Scope
 
-See linked project architecture, requirements and roadmap.
+Early disposable WSL2 amd64 experiments for both candidates; proposed Ubuntu 24.04 guest, native Docker Engine and systemd.
 
 ## Out of scope
 
@@ -24,8 +24,8 @@ Unrelated changes and weakening security controls.
 
 ## Acceptance criteria
 
-- [ ] Test Sysbox and gVisor on WSL2 early; record kernel and runtime constraints.
-- [ ] Record verification evidence and limitations.
+- [ ] Record Windows/WSL, distro, kernel, engine, runtime and network mode; test both candidates for cgroups, namespaces, mounts, systemd and nested workload prerequisites with trusted fixtures.
+- [ ] Record proven capabilities and blockers with evidence; send failures to TASK-0025. Do not equate feasibility with WSL2 isolation or use on untrusted workloads.
 
 ## Implementation notes
 

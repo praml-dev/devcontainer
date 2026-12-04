@@ -4,19 +4,19 @@ title: runtime abstraction
 status: backlog
 priority: high
 milestone: "0.1.0"
-depends_on: [TASK-0001]
-requirements: []
+depends_on: []
+requirements: [RUN-003, SEC-001, SEC-002, SEC-003, SEC-004, SEC-008, SEC-013]
 ---
 
 # runtime abstraction
 
 ## Objective
 
-Define common Sysbox and gVisor runtime adapter and fail-closed capability checks.
+Define a common Sysbox/gVisor adapter contract and fail-closed capability checks.
 
 ## Scope
 
-See linked project architecture, requirements and roadmap.
+Adapter contract for runtime selection, lifecycle, boundary capabilities and diagnostics; see [Runtimes](../RUNTIMES.md).
 
 ## Out of scope
 
@@ -24,8 +24,8 @@ Unrelated changes and weakening security controls.
 
 ## Acceptance criteria
 
-- [ ] Define runtime adapter and fail-closed capability checks.
-- [ ] Record verification evidence and limitations.
+- [ ] Document adapter inputs, outputs, errors and required capabilities for both candidates without moving host policy into the runtime.
+- [ ] Use trusted stubs to show selection of a capable adapter and refusal of unknown adapters and missing capabilities; never fall back silently.
 
 ## Implementation notes
 

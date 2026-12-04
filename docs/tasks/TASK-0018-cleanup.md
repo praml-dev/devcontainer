@@ -4,19 +4,19 @@ title: cleanup
 status: backlog
 priority: high
 milestone: "0.1.0"
-depends_on: [TASK-0005]
-requirements: []
+depends_on: [TASK-0016, TASK-0026]
+requirements: [OPS-004, OPS-006, OPS-003, SEC-011, SEC-012]
 ---
 
 # cleanup
 
 ## Objective
 
-Implement temporary and timed cleanup, prune.
+Implement temporary cleanup, timed cleanup and prune.
 
 ## Scope
 
-See linked project architecture, requirements and roadmap.
+See [Lifecycle](../LIFECYCLE.md); timer mechanism is proposed.
 
 ## Out of scope
 
@@ -24,8 +24,8 @@ Unrelated changes and weakening security controls.
 
 ## Acceptance criteria
 
-- [ ] Implement temporary and timed cleanup, prune.
-- [ ] Record verification evidence and limitations.
+- [ ] Verify expiration and explicit prune remove only eligible owned resources, including after interrupted cleanup.
+- [ ] Verify active and persistent data are preserved unless the operator explicitly opts into permitted deletion; spoofed workload metadata cannot expand the deletion scope.
 
 ## Implementation notes
 

@@ -1,16 +1,25 @@
 # Runtimes
 
-Evaluate Sysbox and gVisor (runsc) in parallel during the initial PoC; validate on Debian 13 and Ubuntu 24.04, and investigate WSL2 early. WSL2 is mandatory, WSL1 excluded. Proposed WSL default: Ubuntu 24.04 with native Docker Engine and systemd; Docker Desktop and remote engines out of initial scope. Verify kernel features, cgroups, user namespaces, mount support and nested privileged containers. No Windows mounts, interop or management sockets in sandbox. If neither candidate meets mandatory requirements, evaluate Incus, rootless Docker/Podman, Kata or VM-backed alternatives against identical requirements. No fallback that weakens isolation. Both candidates remain unverified. No default runtime is selected yet.
+[ADR-0008](adr/0008-comparative-runtime-poc.md) supersedes Sysbox-first and requires evaluating Sysbox and gVisor (runsc) in parallel through a common adapter contract and equivalent tests. [ADR-0005](adr/0005-platforms.md) requires all three amd64 targets. Neither candidate is verified and no default is selected.
+
+| Target | Status |
+|---|---|
+| Debian 13 Linux host | Mandatory; both candidates unverified |
+| Ubuntu 24.04 Linux host | Mandatory; both candidates unverified |
+| WSL2 | Mandatory, not interchangeable with native Ubuntu; early comparison and Windows-boundary tests pending |
+
+Proposed WSL2 configuration: Ubuntu 24.04 guest with systemd and native Docker Engine. Exact Windows/WSL versions, guest and networking mode remain open. WSL1 is excluded; Docker Desktop and remote engines are outside the initial plan. Verify kernel features, cgroups, namespaces, mounts and nested privileged workloads. No Windows mounts, interop or management sockets may cross into the sandbox.
 
 ## Candidate comparison
 
 | Aspect | Sysbox | gVisor |
 |---|---|---|
-| Isolation | Shared host kernel, namespaces and additional isolation | Userspace kernel reduces direct host syscall exposure |
-| Nested Docker and systemd | Primary use case | Docker-in-Docker documented; systemd and compatibility need testing |
-| Filesystem and networking | Expected higher Linux compatibility | Potential overhead and feature restrictions |
-| WSL2 | Unverified | Unverified |
+| Isolation mechanism | Shared host kernel with additional namespace isolation | Userspace kernel reduces direct host syscall exposure |
+| Nested Docker and systemd | Primary use case; verify on each target | Docker-in-Docker documented; systemd and compatibility need testing |
+| Filesystem and networking | Expected higher Linux compatibility; measure it | Potential overhead and feature restrictions; measure them |
 
-Use the same acceptance tests and record versions, required flags, storage drivers, port mapping, cgroups, security tradeoffs and performance. gVisor's documented nested Docker configuration may require disabling inner Docker iptables/ip6tables and enabling runtime-specific networking capabilities; these are investigation items, not approved defaults. Never weaken the outer boundary. Verify Compose and representative Testcontainers workloads, persistent storage, sudo and systemd. Prefer gVisor if all mandatory requirements are satisfied and its security advantages outweigh measured compatibility and operational costs. Otherwise select a verified candidate per platform. No unverified fallback.
+Record required flags, storage drivers, cgroups, port behavior and measured security, compatibility and operational tradeoffs. gVisor-specific inner daemon networking settings and capability needs are investigation items, not approved defaults. Never weaken the host boundary. Prefer gVisor only if verification shows it satisfies all mandatory requirements and its security benefits outweigh measured compatibility and operating costs; this is a selection proposal, not a predetermined default.
+
+If neither candidate qualifies on a required target, [evaluate further alternatives](tasks/TASK-0025-alternative-runtime.md) (e.g. Incus, rootless Docker/Podman, Kata, VM-backed runtimes) against the same requirements. An evaluation is not approval or a verified fallback. A target with no verified runtime blocks the PoC release; it cannot be dropped or replaced by a weaker mode.
 
 Upstream: [Sysbox](https://github.com/nestybox/sysbox), [gVisor](https://github.com/google/gvisor), [Docker in gVisor](https://gvisor.dev/docs/tutorials/docker-in-gvisor/).
