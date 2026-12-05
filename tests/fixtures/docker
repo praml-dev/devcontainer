@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+
+printf '%s\n' "${1-}" >> "$TEST_TRACE"
+if [[ $# != 3 || $1 != info || $2 != --format || $3 != *'.Runtimes'* ]]; then
+    printf 'unexpected Docker invocation\n' >&2
+    exit 99
+fi
+printf '%s' "$TEST_REGISTERED"
+exit "$TEST_DOCKER_STATUS"
