@@ -89,3 +89,7 @@ Operator trace shows repeated db2syscr setreuid(-1,1000) success followed by set
 
 ### Confirmed gVisor setreuid compatibility defect (2026-12-05)
 Operator ran identical minimal setuid-root C reproducer on runsc-suid (release-20261130.0) and runc. Both start RUID/EUID/SUID=65534/0/0. setreuid(-1,65534) incorrectly changes saved UID to 65534 under gVisor, whereas runc preserves 0. Subsequent setreuid(-1,0) fails EPERM under gVisor and succeeds under runc. This reproduces the Db2 syscall failure independently of IBM software. Linux setreuid semantics require preserving saved UID when real UID is unchanged and requested effective UID equals previous real UID. Investigate upstream implementation/tests and report minimal reproducer; no patch or upstream issue yet. Db2 may have additional blockers; nested qualification remains outstanding.
+
+
+### gVisor source-level root cause
+Operator supplied SetREUID implementation in pkg/sentry/kernel/task_identity.go. The comment correctly specifies previous real UID, but the condition compares newE != creds.EffectiveKUID. Proposed one-line fix: compare newE != creds.RealKUID instead. Check SetREGID for analogous defect and add regression coverage for both preservation and update of saved IDs. Patch not yet applied, built, tested or submitted upstream.
