@@ -38,6 +38,10 @@ Debian live restore is disabled. Neither host is confirmed disposable; do not in
 - WSL2: WSL 2.6.3.0, kernel 6.6.87.2-1, Windows build 26300.9974, iptables 1.8.10 nf_tables, nftables 1.0.9, user.max_user_namespaces=127339. kernel.unprivileged_userns_clone sysctl absent (not proof of disabled namespaces). Kernel config unavailable from the queried boot path. Networking mode pending: run wslinfo inside Linux, not Windows cmd.
 - Next read-only checks: Debian /usr/sbin tools, WSL networking mode, unprivileged user/mount/PID/network namespace smoke tests. No runtime qualification yet. Disposable environment confirmation remains pending; Debian has active workloads.
 
+## gVisor initial smoke test
+
+Operator-reported 2026-12-05: gVisor release-20261130.0 (OCI spec 1.2.1), archive SHA512 check passed, standalone `runsc --rootless --network=none do` echo, uname and dmesg succeeded on Debian 13.8 and Ubuntu 24.04 WSL2. Both reported 4.19.0-gvisor and Ready. WSL Bash emitted a compdef startup configuration error. No Docker registration, systemd, nested Docker, resource enforcement or isolation verification. Standalone do is not the intended production boundary; use trusted fixtures only.
+
 ## Resume in a new chat
 
 Read this file, AGENTS.md, docs/README.md, ARCHITECTURE.md, REQUIREMENTS.md, THREAT-MODEL.md, ROADMAP.md, OPEN-QUESTIONS.md, accepted ADRs and relevant task files. Inspect current branches, commits and open PRs; reconcile this snapshot with newer evidence. Summarize progress, blockers and next action before proceeding. Do not rely on previous chat history.
