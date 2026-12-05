@@ -81,3 +81,7 @@ Operator verified runsc-suid registration with runtimeArgs --allow-suid and succ
 
 ### Saved UID smoke test follow-up
 Operator supplied successful getresuid/seteuid roundtrip (65534/0/0 -> 65534/65534/0 -> 65534/0/0); runtime not explicitly identified in output. If runsc-suid, simple saved UID hypothesis is refuted. Db2-specific credential transitions and kernel parameter errors remain unresolved. Next: runc Db2 baseline and targeted syscall tracing.
+
+
+### Db2 syscall trace
+Operator trace shows repeated db2syscr setreuid(-1,1000) success followed by setreuid(-1,0) EPERM in both threads. Initial saved UID not shown. Prior seteuid test does not exercise setreuid. Next compare minimal setuid-root setreuid roundtrip and getresuid on runsc-suid versus runc; only then classify runtime defect. prctl PR_CAPBSET_READ EINVAL for out-of-range capabilities is likely normal probing. No nested qualification yet.
