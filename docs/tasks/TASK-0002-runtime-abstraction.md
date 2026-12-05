@@ -1,7 +1,7 @@
 ---
 id: TASK-0002
 title: runtime abstraction
-status: review
+status: done
 priority: high
 milestone: "0.1.0"
 depends_on: []
@@ -26,7 +26,7 @@ Runtime installation/configuration, production capability evidence, host policy,
 
 - [x] Document adapter inputs, outputs, errors and required capabilities for both candidates without moving host policy into the runtime.
 - [x] Use trusted stubs to show explicit selection of either capable candidate and refusal of unknown, unregistered or incapable candidates with no fallback.
-- [ ] Obtain human review of the implementation.
+- [x] Obtain human review of the implementation.
 
 ## Implementation notes
 
@@ -39,4 +39,4 @@ Runtime installation/configuration, production capability evidence, host policy,
 
 ## Result
 
-In review. Only the preflight control flow is verified; runtime compatibility and isolation remain unverified on all mandatory targets.
+Completed after static review and operator-confirmed integration on main. Only the preflight control flow is verified; runtime compatibility and isolation remain unverified on all mandatory targets.
