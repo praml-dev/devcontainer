@@ -50,6 +50,10 @@ Mandatory workload gate: MariaDB 11.4 LTS, 11.8 LTS and 12.3 LTS, Microsoft SQL 
 
 WSL2, Db2 Community 12.1.0.0 image digest sha256:feaf79431bedf185b1fc8fcf2ac2ae020be54eb78e774d44bf467da55e63e1e2. Direct gVisor test (not nested Docker), requested unprivileged outer container, no network, 8 GiB memory, 4 CPUs, 2 GiB shm. Instance creation db2icrt succeeded; container running, not OOM-killed. Database manager startup failed: SQL1641N (root privilege execution prevented by mount settings), SQL1032N, db2syscr monitor initialization skipped (possible nosuid), sqloGetKernelParameter SQLO_NOTAVAIL. Actual mount flags, setuid bits, no_new_privs and runtime support remain to be diagnosed; compare native runc baseline. No SQL success, no qualification or final disqualification. Do not weaken outer isolation to make Db2 pass. No raw logs or host identifiers published.
 
+## Db2 setuid diagnosis
+
+Operator reproduced ignored setuid bits in a Debian 13 runsc container and on both overlay and 9p paths in the Db2 container. Upstream gVisor config/flags.go defines --allow-suid (default false); OCI no-new-privileges still prevents elevation. Next experiment: separate runsc-suid registration with --allow-suid, repeat trusted setuid smoke test and fresh Db2 startup on WSL2. This is a proposed test configuration, not approved production policy or verified isolation. Kernel parameter error remains unresolved. Upstream reference: https://github.com/google/gvisor/blob/master/runsc/config/flags.go .
+
 ## Resume in a new chat
 
 Read this file, AGENTS.md, docs/README.md, ARCHITECTURE.md, REQUIREMENTS.md, THREAT-MODEL.md, ROADMAP.md, OPEN-QUESTIONS.md, accepted ADRs and relevant task files. Inspect current branches, commits and open PRs; reconcile this snapshot with newer evidence. Summarize progress, blockers and next action before proceeding. Do not rely on previous chat history.
