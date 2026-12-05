@@ -73,3 +73,7 @@ Operator reports Db2 started after the proposed setuid-enabled gVisor experiment
 
 ### Db2 startup correction (2026-12-05)
 Subsequent operator logs contradict the earlier apparent startup success: image setup prints success despite repeated SQL1042C/SQL1032N and failed TESTDB creation. Remount /database with suid denied; db2cfexp EACCES on /database/config/dbdbmcfg (root-owned 0755 parent), nonfatal assertions, memory limit detection warning. SQL1641N absent in supplied excerpt, but effective setuid/runtime configuration not yet verified. Direct test failed, root cause unresolved; compare runc with identical settings before attributing failure to gVisor. Nested Docker gate remains untested. No host privilege relaxation approved.
+
+
+### Db2 saved-UID investigation (2026-12-05)
+Operator verified runsc-suid registration with runtimeArgs --allow-suid and successful Debian setuid smoke test (EUID 0). Db2 still fails SQL1042C/SQL1032N, with diagnostic SQL1641N and ossSetAnyEUID warning restoring saved UID after EUID 0 -> 1000. Saved UID handling is a hypothesis, not a proven gVisor defect. Db2 diagnostic and emulated cgroup v1 memory.limit_in_bytes both report 8 GiB; kernel.msgmnb change reported successful. Next: identical runc control and minimal setuid C getresuid/seteuid roundtrip. Direct Db2 test remains failed; nested gate untested.
