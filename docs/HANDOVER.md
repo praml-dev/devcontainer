@@ -69,3 +69,7 @@ Update this file in Git after material progress, decisions, task transitions, te
 
 ### Db2 startup follow-up (2026-12-05)
 Operator reports Db2 started after the proposed setuid-enabled gVisor experiment. Exact effective runtime configuration and startup logs have not been independently verified. Local SQL CRUD and TCP loopback authentication tests requested; results pending. Nested Docker and isolation qualification remain outstanding.
+
+
+### Db2 startup correction (2026-12-05)
+Subsequent operator logs contradict the earlier apparent startup success: image setup prints success despite repeated SQL1042C/SQL1032N and failed TESTDB creation. Remount /database with suid denied; db2cfexp EACCES on /database/config/dbdbmcfg (root-owned 0755 parent), nonfatal assertions, memory limit detection warning. SQL1641N absent in supplied excerpt, but effective setuid/runtime configuration not yet verified. Direct test failed, root cause unresolved; compare runc with identical settings before attributing failure to gVisor. Nested Docker gate remains untested. No host privilege relaxation approved.
