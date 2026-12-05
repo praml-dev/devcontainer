@@ -1,7 +1,7 @@
 ---
 id: TASK-0022
 title: wsl feasibility
-status: backlog
+status: in-progress
 priority: high
 milestone: "0.0.2"
 depends_on: [TASK-0001]
@@ -33,8 +33,8 @@ Pending refinement before implementation.
 
 ## Verification
 
-Pending.
+Operator-reported 2026-12-05: gVisor release-20261130.0 (OCI spec 1.2.1), archive SHA512 check passed, standalone `runsc --rootless --network=none do` echo, uname and dmesg succeeded on Debian 13.8 and Ubuntu 24.04 WSL2. Both reported 4.19.0-gvisor and Ready. WSL Bash emitted a compdef startup configuration error. No Docker registration, systemd, nested Docker, resource enforcement or isolation verification. Standalone do is not the intended production boundary; use trusted fixtures only.
 
 ## Result
 
-Pending.
+Partial feasibility evidence only; remaining acceptance criteria pending.
