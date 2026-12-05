@@ -46,3 +46,7 @@ These requirements state accepted targets and spell out their verification oblig
 | VER-001 | Record results for every required check on each advertised target configuration before releasing a verified PoC. Static and unit checks do not substitute for runtime evidence. |
 
 Storage quotas are optional; disk exhaustion is an accepted risk. Deferred [concepts](concepts/README.md) are not accepted requirements.
+
+## Mandatory workload compatibility
+
+- **RUN-004:** Mandatory workload gate: MariaDB, Microsoft SQL Server, IBM Db2 LUW 12.1, Microsoft Edge and Google Chrome must each run successfully as nested Docker containers inside the candidate sandbox on every mandatory platform. Verify database readiness and SQL read/write, and browser headless WebDriver navigation against a local fixture. A reproducible incompatibility in any workload disqualifies the candidate; no bypass of outer isolation or host Docker socket. Pin image versions/digests and record configuration, logs and results. Exact versions other than Db2 12.1 and browser image selection remain to be agreed. No workload compatibility verified yet.
