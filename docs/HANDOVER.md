@@ -65,3 +65,7 @@ ChatGPT handles planning, decisions, documentation and review. Pi handles local 
 ## Updating the handover
 
 Update this file in Git after material progress, decisions, task transitions, test results or blockers. Link relevant tasks, PRs and commits. Record decisions in ADRs and verification in task files; do not duplicate detailed evidence here. Distinguish reported progress from independently verified results. Keep open questions current. Never claim completion without evidence. Coordinate with active branches to avoid overwriting concurrent changes.
+
+
+### Db2 startup follow-up (2026-12-05)
+Operator reports Db2 started after the proposed setuid-enabled gVisor experiment. Exact effective runtime configuration and startup logs have not been independently verified. Local SQL CRUD and TCP loopback authentication tests requested; results pending. Nested Docker and isolation qualification remain outstanding.
