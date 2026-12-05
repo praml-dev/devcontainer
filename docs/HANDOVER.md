@@ -1,12 +1,14 @@
 # Project handover
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-05.
 
 ## Current state
 
-- Documentation PR #1: https://github.com/rPraml/devcontainer/pull/1. Pi reviewed the documentation in commit b714974; human approval and merge still pending as of this update.
+- Documentation PR #1: https://github.com/praml-dev/devcontainer/pull/1. Pi reviewed the documentation in commit b714974; human approval and merge still pending as of this update.
 - TASK-0001: review.
-- TASK-0002: user reports Pi is working on the runtime abstraction. Implementation branch, commit and results not yet confirmed.
+- Repository transferred to praml-dev/devcontainer (same repository ID).
+- TASK-0002: review; draft PR #2 https://github.com/praml-dev/devcontainer/pull/2, branch feat/task-0002-runtime-abstraction, commit 95fcef6. Stacked on PR #1. Pi reports 32/32 trusted stub tests, syntax and whitespace checks passed; ShellCheck, shfmt and Bats unavailable. Static review of adapter and test source found no blocking issue within the preflight-only scope; tests not independently executed. Production capability evidence and invalidation remain OQ-01. No runtime or host policy tested.
+- Next: human approval of PR #1, then retarget/review PR #2 against main and obtain human approval. TASK-0026 and TASK-0022 can follow TASK-0001; TASK-0003 requires TASK-0002 and TASK-0026. Do not install on non-disposable hosts.
 - Sysbox and gVisor are equal PoC candidates (ADR-0008). No runtime or isolation tests have been verified.
 - Debian 13, Ubuntu 24.04 and WSL2 amd64 are mandatory targets.
 - Open questions remain in OPEN-QUESTIONS.md. Proposed defaults of 4 vCPU, 8 GB RAM, 4096 PIDs, no aggregate limit and deferred port forwarding are not approved decisions.
