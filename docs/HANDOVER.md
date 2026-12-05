@@ -31,6 +31,13 @@ Last updated: 2026-12-05.
 
 Debian live restore is disabled. Neither host is confirmed disposable; do not install runtimes, restart Docker or change firewall settings until an isolated test environment and operator approval are established. Native Ubuntu remains untested. Determine iptables frontend, kernel prerequisites and WSL networking mode read-only first. Proposed small test limits: 2 CPUs, 2 GiB RAM, 4096 PIDs; not a global policy decision. Inventory is not runtime qualification. Do not publish host identifiers or raw Docker output.
 
+## Additional read-only preflight (operator supplied, 2026-12-05)
+
+- Debian kernel config enables user, PID and network namespaces, cgroups/PIDs and seccomp; KVM and overlayfs are modules. iptables, nft and sysctl were not found in the user's PATH; check /usr/sbin before concluding absence.
+- Both hosts expose /dev/fuse and /dev/kvm; actual KVM access and runtime compatibility are unverified. Both have writable cgroup2 mounts with nsdelegate; Debian additionally reports memory_recursiveprot.
+- WSL2: WSL 2.6.3.0, kernel 6.6.87.2-1, Windows build 26300.9974, iptables 1.8.10 nf_tables, nftables 1.0.9, user.max_user_namespaces=127339. kernel.unprivileged_userns_clone sysctl absent (not proof of disabled namespaces). Kernel config unavailable from the queried boot path. Networking mode pending: run wslinfo inside Linux, not Windows cmd.
+- Next read-only checks: Debian /usr/sbin tools, WSL networking mode, unprivileged user/mount/PID/network namespace smoke tests. No runtime qualification yet. Disposable environment confirmation remains pending; Debian has active workloads.
+
 ## Resume in a new chat
 
 Read this file, AGENTS.md, docs/README.md, ARCHITECTURE.md, REQUIREMENTS.md, THREAT-MODEL.md, ROADMAP.md, OPEN-QUESTIONS.md, accepted ADRs and relevant task files. Inspect current branches, commits and open PRs; reconcile this snapshot with newer evidence. Summarize progress, blockers and next action before proceeding. Do not rely on previous chat history.
