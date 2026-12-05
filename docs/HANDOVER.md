@@ -42,6 +42,10 @@ Debian live restore is disabled. Neither host is confirmed disposable; do not in
 
 Operator-reported 2026-12-05: gVisor release-20261130.0 (OCI spec 1.2.1), archive SHA512 check passed, standalone `runsc --rootless --network=none do` echo, uname and dmesg succeeded on Debian 13.8 and Ubuntu 24.04 WSL2. Both reported 4.19.0-gvisor and Ready. WSL Bash emitted a compdef startup configuration error. No Docker registration, systemd, nested Docker, resource enforcement or isolation verification. Standalone do is not the intended production boundary; use trusted fixtures only.
 
+## Mandatory workload gate (operator decision, 2026-12-05)
+
+Mandatory workload gate: MariaDB, Microsoft SQL Server, IBM Db2 LUW 12.1, Microsoft Edge and Google Chrome must each run successfully as nested Docker containers inside the candidate sandbox on every mandatory platform. Verify database readiness and SQL read/write, and browser headless WebDriver navigation against a local fixture. A reproducible incompatibility in any workload disqualifies the candidate; no bypass of outer isolation or host Docker socket. Pin image versions/digests and record configuration, logs and results. Exact versions other than Db2 12.1 and browser image selection remain to be agreed. No workload compatibility verified yet.
+
 ## Resume in a new chat
 
 Read this file, AGENTS.md, docs/README.md, ARCHITECTURE.md, REQUIREMENTS.md, THREAT-MODEL.md, ROADMAP.md, OPEN-QUESTIONS.md, accepted ADRs and relevant task files. Inspect current branches, commits and open PRs; reconcile this snapshot with newer evidence. Summarize progress, blockers and next action before proceeding. Do not rely on previous chat history.
