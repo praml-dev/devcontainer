@@ -23,3 +23,5 @@
 - **Verified:** task evidence reports what was actually checked. Accepted decisions and successful documentation checks do not establish runtime isolation.
 
 English Markdown is the source of truth.
+
+Start or resume work with [HANDOVER.md](HANDOVER.md).
