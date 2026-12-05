@@ -77,3 +77,7 @@ Subsequent operator logs contradict the earlier apparent startup success: image 
 
 ### Db2 saved-UID investigation (2026-12-05)
 Operator verified runsc-suid registration with runtimeArgs --allow-suid and successful Debian setuid smoke test (EUID 0). Db2 still fails SQL1042C/SQL1032N, with diagnostic SQL1641N and ossSetAnyEUID warning restoring saved UID after EUID 0 -> 1000. Saved UID handling is a hypothesis, not a proven gVisor defect. Db2 diagnostic and emulated cgroup v1 memory.limit_in_bytes both report 8 GiB; kernel.msgmnb change reported successful. Next: identical runc control and minimal setuid C getresuid/seteuid roundtrip. Direct Db2 test remains failed; nested gate untested.
+
+
+### Saved UID smoke test follow-up
+Operator supplied successful getresuid/seteuid roundtrip (65534/0/0 -> 65534/65534/0 -> 65534/0/0); runtime not explicitly identified in output. If runsc-suid, simple saved UID hypothesis is refuted. Db2-specific credential transitions and kernel parameter errors remain unresolved. Next: runc Db2 baseline and targeted syscall tracing.
