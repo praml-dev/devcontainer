@@ -13,6 +13,24 @@ Last updated: 2026-12-05.
 - Debian 13, Ubuntu 24.04 and WSL2 amd64 are mandatory targets.
 - Open questions remain in OPEN-QUESTIONS.md. Proposed defaults of 4 vCPU, 8 GB RAM, 4096 PIDs, no aggregate limit and deferred port forwarding are not approved decisions.
 
+## Initial host inventory (operator supplied, 2026-12-05)
+
+| Property | Native Debian | Ubuntu WSL2 |
+|---|---|---|
+| OS | Debian 13.8 | Ubuntu 24.04.5 |
+| Kernel | 6.12.113+deb13-amd64 | 6.6.87.2-microsoft-standard-WSL2 |
+| Architecture / PID 1 | amd64 / systemd | amd64 / systemd |
+| CPU / RAM | 4 / 7.6 GiB | 22 / 31.1 GiB |
+| Available RAM / disk | 4.2 GiB / 277 GiB | 27 GiB / 757 GiB |
+| Docker | CE 29.10.0 | Ubuntu 29.1.3 |
+| Storage / cgroups | overlay2 / v2 systemd | overlay2 / v2 systemd |
+| Docker firewall backend | iptables | iptables |
+| Running / stopped containers | 8 / 2 | 0 / 2 |
+| Runtime registration | runc only (including containerd runc key) | runc only (including containerd runc key) |
+| AppArmor reported by Docker | yes | not listed |
+
+Debian live restore is disabled. Neither host is confirmed disposable; do not install runtimes, restart Docker or change firewall settings until an isolated test environment and operator approval are established. Native Ubuntu remains untested. Determine iptables frontend, kernel prerequisites and WSL networking mode read-only first. Proposed small test limits: 2 CPUs, 2 GiB RAM, 4096 PIDs; not a global policy decision. Inventory is not runtime qualification. Do not publish host identifiers or raw Docker output.
+
 ## Resume in a new chat
 
 Read this file, AGENTS.md, docs/README.md, ARCHITECTURE.md, REQUIREMENTS.md, THREAT-MODEL.md, ROADMAP.md, OPEN-QUESTIONS.md, accepted ADRs and relevant task files. Inspect current branches, commits and open PRs; reconcile this snapshot with newer evidence. Summarize progress, blockers and next action before proceeding. Do not rely on previous chat history.
