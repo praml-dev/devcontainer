@@ -105,3 +105,7 @@ Operator supplied local commit diff: two setter comparisons corrected, four regr
 
 ### Matched runc control (2026-12-06)
 Operator reports direct unprivileged runc Db2 control with same image and resource/network settings fails with same visible startup errors as patched gVisor: missing fencedid, failed /database remount, SQL1042C/SQL1032N. Generic startup failure is therefore not exclusive to gVisor. Next establish privileged runc reference only on dedicated disposable WSL test environment with trusted fixture, then pursue nested Docker where inner privileged is allowed but outer privileged remains forbidden. No SQL success or nested qualification yet. Older containers removed; prior diagnostics retained in conversation.
+
+
+### Db2 12.1.6.0 reference (2026-12-06)
+Privileged runc with old 12.1.0.0 started manager but TESTDB creation failed (SQL0204N SYSIBMADM.DBMS_JOB). Switched to latest image digest sha256:8819c196d520b02669422122e60c80c39f83cc9b82e4e36c9a233eb8d634cc8e and PERSISTENT_HOME=true, privileged runc, network none, 8 GiB, 4 CPUs, 2 GiB shm. Operator confirms db2level 12.1.6.0 SQL12016 build s2610161644 and successful TESTDB connection. SQL write/read pending. Both image and persistent-home setting changed, so cannot isolate cause of earlier creation failure. Next matched direct patched gVisor exploratory test with trusted fixture on dedicated disposable WSL only; privileged outer remains forbidden for actual qualification. Nested gate still pending.
