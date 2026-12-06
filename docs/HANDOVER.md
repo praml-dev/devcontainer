@@ -121,3 +121,7 @@ Manual db2start after partial startup under patched gVisor 12.1.6 fails SQL1220N
 
 ### Db2 IPC and memory observations (2026-12-06)
 Patched direct container: ipcs -m/-s empty as instance user but ipcs -mu reports 8 segments, 300877 allocated/resident pages. cgroup v1 memory.limit_in_bytes=8589934592, memory.max absent; MemAvailable=7479224 kB; /dev/shm 2 GiB almost empty; OOMKilled=false; INSTANCE_MEMORY=AUTOMATIC(1744455) in 4 KiB units (~6.65 GiB). Actual diagnostic file /database/config/db2inst1/sqllib/db2dump/DIAG0000/db2diag.log found. Next inspect raw log and root IPC/process listing, then optionally test fixed INSTANCE_MEMORY=524288 (2 GiB). No causal conclusion yet; SysV IPC accounting and sizing hypotheses remain unverified.
+
+
+### Db2 raw diagnostic evidence (2026-12-06)
+Watchdog ADM0503C shuts down instance after unexpected process termination, then attempts POSIX and SysV IPC cleanup. Restart db2star2 sqloMemCreateSingleSegment calls shmget twice with EACCES (13), key 4126646625, size 180158464, flags 0x781 (IPC_CREAT|IPC_EXCL|0601), followed by SQL1220N. Restart failure is permission-related rather than demonstrated memory exhaustion. Initial termination cause remains unknown. Investigate root IPC listing and gVisor existing-key exclusive-create vs permission-check ordering; compare native Linux with minimal reproducer before claiming bug. Collect diagnostics preceding watchdog event. No qualification.
