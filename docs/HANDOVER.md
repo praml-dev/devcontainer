@@ -113,3 +113,7 @@ Privileged runc with old 12.1.0.0 started manager but TESTDB creation failed (SQ
 
 ### Patched gVisor Db2 12.1.6 partial success (2026-12-06)
 Operator reports direct privileged runsc-patched with pinned 12.1.6.0 image and PERSISTENT_HOME=true: prebuilt instance copied, database renamed/cataloged, remount no visible error, SQL1063N manager startup successful and TESTDB connection successful. db2updv121 fails, subsequent autoconfiguration SQL1224N followed by SQL0900N/SQL1024N/SQL1032N indicates manager unavailable. No SQL read/write success yet. Original SQL1641N absent from supplied startup output, not proof absent from full diagnostics. Next collect full db2diag, manually restart and run minimal SQL, then isolate startup automation if appropriate. Multiple settings changed versus original tests; matched unpatched 12.1.6 control not yet performed. Direct privileged test not qualification; nested outer must remain unprivileged.
+
+
+### Db2 shared-memory restart failure (2026-12-06)
+Manual db2start after partial startup under patched gVisor 12.1.6 fails SQL1220N (failed to allocate shared memory); connect and VALUES fail subsequently. Filtered db2diag output had no matches; actual diagnostic file and completeness not established. Investigate SysV IPC segments/limits, /dev/shm, DBM memory configuration, cgroup memory reporting and process termination before changing settings. Stale IPC, memory sizing and syscall incompatibility are hypotheses only. No SQL success or nested qualification.
