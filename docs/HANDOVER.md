@@ -117,3 +117,7 @@ Operator reports direct privileged runsc-patched with pinned 12.1.6.0 image and 
 
 ### Db2 shared-memory restart failure (2026-12-06)
 Manual db2start after partial startup under patched gVisor 12.1.6 fails SQL1220N (failed to allocate shared memory); connect and VALUES fail subsequently. Filtered db2diag output had no matches; actual diagnostic file and completeness not established. Investigate SysV IPC segments/limits, /dev/shm, DBM memory configuration, cgroup memory reporting and process termination before changing settings. Stale IPC, memory sizing and syscall incompatibility are hypotheses only. No SQL success or nested qualification.
+
+
+### Db2 IPC and memory observations (2026-12-06)
+Patched direct container: ipcs -m/-s empty as instance user but ipcs -mu reports 8 segments, 300877 allocated/resident pages. cgroup v1 memory.limit_in_bytes=8589934592, memory.max absent; MemAvailable=7479224 kB; /dev/shm 2 GiB almost empty; OOMKilled=false; INSTANCE_MEMORY=AUTOMATIC(1744455) in 4 KiB units (~6.65 GiB). Actual diagnostic file /database/config/db2inst1/sqllib/db2dump/DIAG0000/db2diag.log found. Next inspect raw log and root IPC/process listing, then optionally test fixed INSTANCE_MEMORY=524288 (2 GiB). No causal conclusion yet; SysV IPC accounting and sizing hypotheses remain unverified.
