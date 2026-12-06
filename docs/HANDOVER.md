@@ -101,3 +101,7 @@ Operator reports Pi local commit 78bf852cf2610e6c3f6677243a7cbb8782cf12ee on fix
 
 ### Patched Db2 direct startup retest (2026-12-06)
 Operator supplied local commit diff: two setter comparisons corrected, four regression tests in uidgid.cc cover saved ID selection, restoration, permissions and capabilities. Static review found no obvious issue; tests not independently rerun here. Operator reports patched Db2 direct startup still fails SQL1042C/SQL1032N, with /database remount permission denied and missing fencedid. Fresh db2diag and mount evidence needed to determine whether original saved-ID failure is gone. Matched unprivileged runc Db2 control still pending. No successful SQL or nested qualification; do not conclude patch ineffective or runtime disqualified from generic startup errors alone.
+
+
+### Matched runc control (2026-12-06)
+Operator reports direct unprivileged runc Db2 control with same image and resource/network settings fails with same visible startup errors as patched gVisor: missing fencedid, failed /database remount, SQL1042C/SQL1032N. Generic startup failure is therefore not exclusive to gVisor. Next establish privileged runc reference only on dedicated disposable WSL test environment with trusted fixture, then pursue nested Docker where inner privileged is allowed but outer privileged remains forbidden. No SQL success or nested qualification yet. Older containers removed; prior diagnostics retained in conversation.
