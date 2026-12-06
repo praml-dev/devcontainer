@@ -93,3 +93,7 @@ Operator ran identical minimal setuid-root C reproducer on runsc-suid (release-2
 
 ### gVisor source-level root cause
 Operator supplied SetREUID implementation in pkg/sentry/kernel/task_identity.go. The comment correctly specifies previous real UID, but the condition compares newE != creds.EffectiveKUID. Proposed one-line fix: compare newE != creds.RealKUID instead. Check SetREGID for analogous defect and add regression coverage for both preservation and update of saved IDs. Patch not yet applied, built, tested or submitted upstream.
+
+
+### Local patch and existing upstream PR (2026-12-06)
+Operator reports Pi local commit 78bf852cf2610e6c3f6677243a7cbb8782cf12ee on fix/setreuid-setregid-saved-ids fixes both setters; four new regression tests fail before and pass after, 30 native identity tests and 93 patched gVisor syscall tests pass, kernel/auth Go tests pass. Optimized runsc version release-20261130.0-91-g78bf852cf261, SHA256 cf5d2477f6c663925a109e4b7aba6f302f08874bf38c95a6795b2e5a86b18326. Local diff not yet independently reviewed here. Existing upstream https://github.com/gvisor/gvisor/pull/13510 is open and contains identical two-line fix without tests (verified via GitHub). Prefer coordination with existing PR over duplicate submission. No runtime registration or Db2 retest yet; no upstream submission. Full CI and nested workload qualification remain outstanding.
