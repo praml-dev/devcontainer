@@ -125,3 +125,7 @@ Patched direct container: ipcs -m/-s empty as instance user but ipcs -mu reports
 
 ### Db2 raw diagnostic evidence (2026-12-06)
 Watchdog ADM0503C shuts down instance after unexpected process termination, then attempts POSIX and SysV IPC cleanup. Restart db2star2 sqloMemCreateSingleSegment calls shmget twice with EACCES (13), key 4126646625, size 180158464, flags 0x781 (IPC_CREAT|IPC_EXCL|0601), followed by SQL1220N. Restart failure is permission-related rather than demonstrated memory exhaustion. Initial termination cause remains unknown. Investigate root IPC listing and gVisor existing-key exclusive-create vs permission-check ordering; compare native Linux with minimal reproducer before claiming bug. Collect diagnostics preceding watchdog event. No qualification.
+
+
+### Db2 watchdog and IPC follow-up (2026-12-06)
+Root ipcs listings also empty; /proc/sysvipc/shm absent, potentially explaining enumeration discrepancy. db2sysc absent, db2ckpwd and db2fmcd remain. Raw log shows first connection, STMM startup, event monitor SQLM_RC_EVPATH path in use, log writing services initialization, then ADM0503C watchdog. Watchdog PID payload contains 0101 0000 0B00 0000; SIGSEGV interpretation unconfirmed. Crash event log exists (6 MiB), no trap file in listed DIAG0000 directory. Next inspect pkg/sentry/kernel/shm/shm.go FindOrCreate, syscalls/linux/sys_shm.go Shmget and shared IPC permissions; compare Linux semantics. Trace signals, IPC, memory and AIO on fresh reproduction; no proven initial crash cause. Correct hex key 0xf5f7a161.
